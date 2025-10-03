@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  cyberpanel:
+    image: usmannasir/cyberpanel
+    container_name: setup-cyberpanel
+    restart: always
+    ports:
+      - "80:80"       # Website HTTP
+      - "443:443"     # Website HTTPS
+      - "8090:8090"   # CyberPanel Admin UI
+    volumes:
+      - cyberpanel-data:/usr/local/CyberCP
+    environment:
+      - MYSQL_HOST=mysql
+      - MYSQL_ROOT_PASSWORD=supersecretpassword
+      - MYSQL_DATABASE=cyberpanel
+      - MYSQL_USER=cyberuser
+      - MYSQL_PASSWORD=cyberpass
+    depends_on:
+      - mysql
+    networks:
+      - local_network
+
+  mysql:
+    image: mariadb:10.6
+    container_name: cyberpanel_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: supersecretpassword
+      MYSQL_DATABASE: cyberpanel
+      MYSQL_USER: cyberuser
+      MYSQL_PASSWORD: cyberpass
+    volumes:
+      - mysql-data:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password
+    networks:
+      - local_network
+
+volumes:
+  cyberpanel-data:
+  mysql-data:
+
+networks:
+  local_network:
+    external: true
