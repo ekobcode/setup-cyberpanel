@@ -12,5 +12,5 @@ jobs:
     steps:
       - name: Trigger Jenkins Build via GET with Basic Auth
         run: |
-          curl --location "https://jenkins.budiart.my.id/job/APPLICATION/job/deploy-application/buildWithParameters?token=M2TkiQASvY5UPZy72mLSRz9L76U85MfOlT5ee6G8aBTOGBHTpBZtGGfKxcs4hubO&SERVICE_NAME=${SERVICE_NAME}" \
+          curl --location "https://jenkins.budiart.my.id/job/TOOLS/job/Deploy-Panel/buildWithParameters?token=M2TkiQASvY5UPZy72mLSRz9L76U85MfOlT5ee6G8aBTOGBHTpBZtGGfKxcs4hubO&SERVICE_NAME=${SERVICE_NAME}" \
           --header 'Authorization: Basic ZWtvYmNvZGU6ZWtvYmNvZGUxMjMj'
